@@ -1,0 +1,13 @@
+{
+  "images": [
+    {
+      "filename": "welcome-car.jpg",
+      "idiom": "universal"
+    }
+  ],
+  "info": {
+    "author": "xcode",
+    "version": 1
+  },
+  "properties": {}
+}
