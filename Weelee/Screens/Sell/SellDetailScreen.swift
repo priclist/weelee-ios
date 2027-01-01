@@ -34,8 +34,8 @@ struct SellDetailScreen: View {
                             ZStack {
                                 Circle().fill(lit ? Color.weeleeAccent : Color(.systemBackground))
                                     .overlay { Circle().stroke(Color.weeleeLine, lineWidth: lit ? 0 : 1) }
-                                if s.done { Image(systemName: "checkmark").font(.caption.bold()) }
-                                else if i == current { Circle().fill(Color.weeleeInk).frame(width: 10, height: 10) }
+                                if s.done { Image(systemName: "checkmark").font(.caption.bold()).foregroundStyle(Color.weeleeInk) }
+                                else if i == current { Circle().fill(Color.weeleeStrong).frame(width: 10, height: 10) }
                             }
                             .frame(width: 28, height: 28)
                             VStack(alignment: .leading, spacing: 1) {

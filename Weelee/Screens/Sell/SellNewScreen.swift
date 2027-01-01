@@ -145,7 +145,8 @@ struct SellNewScreen: View {
                         if on { Image(systemName: "checkmark.circle.fill").font(.title2).foregroundStyle(Color.weeleeLink) }
                     }
                     .padding(.horizontal, 20)
-                    .frame(height: 90)
+                    .padding(.vertical, 12)
+                    .frame(minHeight: 90)
                     .background(on ? Color.weeleeTint : Color(.systemBackground), in: .rect(cornerRadius: 16))
                     .overlay { RoundedRectangle(cornerRadius: 16).stroke(on ? Color.weeleeAccent : Color.weeleeLine, lineWidth: on ? 2 : 1) }
                     .contentShape(.rect)

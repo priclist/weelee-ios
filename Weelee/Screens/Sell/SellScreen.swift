@@ -40,7 +40,7 @@ struct SellScreen: View {
                 PageSection(title: "How it works") {
                     ForEach(Array(steps.enumerated()), id: \.offset) { i, step in
                         HStack(alignment: .top, spacing: 14) {
-                            Text("\(i + 1)").fontWeight(.semibold).frame(width: 32, height: 32).background(Color.weeleeAccent, in: .circle)
+                            Text("\(i + 1)").fontWeight(.semibold).foregroundStyle(Color.weeleeInk).frame(width: 32, height: 32).background(Color.weeleeAccent, in: .circle)
                             VStack(alignment: .leading, spacing: 1) {
                                 Text(step.0).fontWeight(.semibold)
                                 Text(step.1).font(.footnote).foregroundStyle(.secondary)

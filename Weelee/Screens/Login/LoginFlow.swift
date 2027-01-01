@@ -69,7 +69,7 @@ private struct EmailStep: View {
         do {
             let result = try await API.shared.startLogin(email: email.trimmed)
             error = nil
-            next(result.email ?? email.trimmed, result.demoCode)
+            next(result.email ?? email.trimmed, result.shownCode)
         } catch {
             self.error = error
         }
@@ -169,7 +169,7 @@ private struct CodeStep: View {
         resending = true
         defer { resending = false }
         do {
-            resentDemo = try await API.shared.startLogin(email: email).demoCode.flatMap { $0.isEmpty ? nil : $0 }
+            resentDemo = try await API.shared.startLogin(email: email).shownCode
             code = ""
             wait = 30
             error = nil

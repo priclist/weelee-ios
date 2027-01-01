@@ -26,7 +26,7 @@ struct WeeleeButton: View {
         if !isEnabled && !busy { return (kind == .text ? .clear : .weeleeSurface, .weeleeMuted) }
         switch kind {
         case .primary: return (.weeleeAccent, .weeleeInk)
-        case .dark: return (.weeleeInk, .white)
+        case .dark: return (.weeleeStrong, .weeleeOnStrong)
         case .outline: return (Color(.systemBackground), .primary)
         case .text: return (.clear, .weeleeLink)
         case .danger: return (.weeleeDanger, .white)
@@ -78,9 +78,9 @@ struct Chip: View {
             }
             .padding(.horizontal, 12)
             .frame(minHeight: 36)
-            .foregroundStyle(selected ? Color.white : Color.primary)
-            .background(selected ? Color.weeleeInk : Color(.systemBackground), in: .capsule)
-            .overlay { Capsule().stroke(selected ? Color.weeleeInk : Color.weeleeLine) }
+            .foregroundStyle(selected ? Color.weeleeOnStrong : Color.primary)
+            .background(selected ? Color.weeleeStrong : Color(.systemBackground), in: .capsule)
+            .overlay { Capsule().stroke(selected ? Color.weeleeStrong : Color.weeleeLine) }
             .contentShape(.capsule)
         }
         .buttonStyle(.plain)
