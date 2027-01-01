@@ -34,7 +34,7 @@ struct FinanceCalculator: View {
                 .foregroundStyle(.white)
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .padding(18)
-                .background(Color.weeleeInk, in: .rect(cornerRadius: 16))
+                .background(Color.weeleePanel, in: .rect(cornerRadius: 16))
                 control("Deposit", "\(Format.rand(deposit)) (\(Int(percent))%)", $percent, 0...50, 1)
                 control("Term", "\(Int(months)) months", $months, 12...72, 12)
                 control("Interest rate", String(format: "%.2f%%", rate), $rate, 7...22, 0.25)

@@ -176,7 +176,7 @@ struct CompareScreen: View {
                     VStack(spacing: 0) {
                         ForEach(rows, id: \.0) { label, value in
                             HStack(alignment: .top, spacing: 10) {
-                                Text(label).font(.footnote).foregroundStyle(.secondary).frame(width: 78, alignment: .leading)
+                                Text(label).font(.footnote).foregroundStyle(.secondary).frame(minWidth: 78, alignment: .leading)
                                 ForEach(pair) { Text(value($0)).font(.footnote.weight(.semibold)).frame(maxWidth: .infinity, alignment: .leading) }
                             }
                             .padding(.vertical, 12)

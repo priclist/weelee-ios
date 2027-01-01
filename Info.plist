@@ -8,7 +8,7 @@
 		<true/>
 	</dict>
 	<key>WeeleeAPIURL</key>
-	<string>http://localhost:3002</string>
+	<string>$(WEELEE_API_URL)</string>
 	<key>LSApplicationQueriesSchemes</key>
 	<array>
 		<string>tel</string>

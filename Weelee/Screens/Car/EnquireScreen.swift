@@ -140,14 +140,14 @@ private struct BookForm: View {
                                 let on = d.id == day?.id
                                 Button { dayId = d.id; at = nil } label: {
                                     VStack(spacing: 2) {
-                                        Text(d.dayName).font(.caption2.weight(.medium)).foregroundStyle(on ? .white : .secondary)
+                                        Text(d.dayName).font(.caption2.weight(.medium)).foregroundStyle(on ? Color.weeleeOnStrong : Color.secondary)
                                         Text(String(d.day)).font(.headline)
                                     }
-                                    .frame(width: 60)
+                                    .frame(minWidth: 60)
                                     .padding(.vertical, 10)
-                                    .foregroundStyle(on ? .white : .primary)
-                                    .background(on ? Color.weeleeInk : Color(.systemBackground), in: .rect(cornerRadius: 10))
-                                    .overlay { RoundedRectangle(cornerRadius: 10).stroke(on ? Color.weeleeInk : Color.weeleeLine) }
+                                    .foregroundStyle(on ? Color.weeleeOnStrong : Color.primary)
+                                    .background(on ? Color.weeleeStrong : Color(.systemBackground), in: .rect(cornerRadius: 10))
+                                    .overlay { RoundedRectangle(cornerRadius: 10).stroke(on ? Color.weeleeStrong : Color.weeleeLine) }
                                 }
                                 .buttonStyle(.plain)
                                 .accessibilityLabel("\(d.dayName) \(d.day)")

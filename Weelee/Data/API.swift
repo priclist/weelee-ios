@@ -21,7 +21,8 @@ extension Error {
 final class API {
     static let shared = API()
 
-    /// Set `WeeleeAPIURL` in Info.plist. localhost works for the simulator on this Mac.
+    /// From the `WEELEE_API_URL` build setting, through Info.plist: localhost in Debug (the simulator on this Mac),
+    /// the live server in Release.
     let baseURL: String = {
         let configured = Bundle.main.object(forInfoDictionaryKey: "WeeleeAPIURL") as? String ?? "http://localhost:3002"
         return configured.hasSuffix("/") ? String(configured.dropLast()) : configured
@@ -150,7 +151,20 @@ final class API {
 
     // MARK: Login and profile
 
-    struct LoginStart: Decodable { let email: String?; let demoCode: String? }
+    struct LoginStart: Decodable {
+        let email: String?
+        let demoCode: String?
+
+        /// A demo server (DEMO_LOGIN=1, no email set up) hands the code back. Only debug builds show it,
+        /// so an App Store build never signs anyone in without their email, even against a misconfigured server.
+        var shownCode: String? {
+            #if DEBUG
+            return demoCode.flatMap { $0.isEmpty ? nil : $0 }
+            #else
+            return nil
+            #endif
+        }
+    }
     struct LoginDone: Decodable { let token: String; let user: User }
 
     func startLogin(email: String) async throws -> LoginStart { try await json("/login", ["email": email]) }

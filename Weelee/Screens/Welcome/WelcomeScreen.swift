@@ -80,7 +80,7 @@ private struct Tour: View {
                 Button("Skip") { finish(false) }.fontWeight(.semibold).tint(Color.weeleeLink)
             }
             .padding(.horizontal, 20)
-            .frame(height: 48)
+            .frame(minHeight: 48)
             TabView(selection: $page) {
                 ForEach(pages.indices, id: \.self) { i in
                     VStack(alignment: .leading, spacing: 14) {

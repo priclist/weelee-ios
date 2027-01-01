@@ -170,6 +170,7 @@ private struct CarPageView: View {
                         Text("\(photoIndex + 1) of \(car.photos.count)")
                             .font(.footnote.weight(.semibold))
                             .padding(.horizontal, 10).padding(.vertical, 5)
+                            .foregroundStyle(Color.weeleeInk)
                             .background(.white, in: .rect(cornerRadius: 6))
                         Spacer()
                         Button { navigator.push(.carPhotos(car.id)) } label: {

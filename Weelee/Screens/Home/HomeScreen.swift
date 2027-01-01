@@ -77,8 +77,9 @@ struct HomeScreen: View {
                 }
                 .padding(.leading, 16)
                 .padding(.trailing, 7)
-                .frame(height: 54)
-                .background(.white, in: .rect(cornerRadius: 14))
+                .padding(.vertical, 7)
+                .frame(minHeight: 54)
+                .background(Color(.systemBackground), in: .rect(cornerRadius: 14))
             }
             .buttonStyle(.plain)
             .accessibilityLabel("Search make, model or stock number")
@@ -183,7 +184,7 @@ struct SellBanner: View {
             .foregroundStyle(.white)
             .padding(.horizontal, 16)
             .padding(.vertical, 18)
-            .background(Color.weeleeInk, in: .rect(cornerRadius: 16))
+            .background(Color.weeleePanel, in: .rect(cornerRadius: 16))
             .padding(.horizontal, 16)
         }
         .buttonStyle(.plain)
